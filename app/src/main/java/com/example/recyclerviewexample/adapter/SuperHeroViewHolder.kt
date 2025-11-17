@@ -13,7 +13,11 @@ import com.squareup.picasso.Picasso
 class SuperHeroViewHolder(view: View) : RecyclerView.ViewHolder(view) {
     val binding = ItemSuperheroBinding.bind(view)
 
-    fun render(superHeroModel: SuperHero, onClickListener: (SuperHero) -> Unit) {
+    fun render(
+        superHeroModel: SuperHero,
+        onClickListener: (SuperHero) -> Unit,
+        onClickDelete: (Int) -> Unit
+    ) {
         binding.tvSuperHeroName.text = superHeroModel.superhero
         binding.tvRealName.text = superHeroModel.realName
         binding.tvPublisher.text = superHeroModel.publisher
@@ -22,5 +26,6 @@ class SuperHeroViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         itemView.setOnClickListener {
             onClickListener(superHeroModel)
         }
+        binding.btnDelete.setOnClickListener { onClickDelete(adapterPosition) }
     }
 }
